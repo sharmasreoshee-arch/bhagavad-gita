@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b3024">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Gita">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>श्रीमद्भगवद्गीता · Bhagavad Gita</title>
+<style>
+:root{--ink:#3f281e;--muted:#876b58;--saffron:#a85d28;--gold:#d7a45c;--paper:#fbf5e9;--card:#fffaf1;--line:#eadbc5;--dark:#5b3024}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Noto Serif Devanagari",serif}
+header{background:linear-gradient(145deg,#4a261e,#75432d);color:#fff2d9;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;text-align:center}
+.om{font-size:13px;letter-spacing:2px;color:#edc98f}.title{font-size:28px;margin:10px 0 2px}.subtitle{font:12px system-ui;letter-spacing:2px;color:#e8cda4}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.daily{background:#fffaf1;border:1px solid var(--line);border-radius:18px;padding:16px;margin:2px 0 16px}
+.eyebrow{font:11px system-ui;letter-spacing:1.2px;text-transform:uppercase;color:var(--saffron);font-weight:700}
+h2{font-size:20px;margin:8px 0}p{line-height:1.7}.verse{font-size:22px;line-height:1.9;text-align:center;white-space:pre-line;margin:14px 0;color:#633b29}
+.translit{font:13px/1.6 system-ui;color:var(--muted);text-align:center}
+.translation{font:16px/1.75 system-ui;margin:14px 0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,select,input{font:14px system-ui;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fffaf1;color:var(--ink)}
+button{cursor:pointer}button.primary{background:var(--dark);color:#fff1d6;border-color:var(--dark)}button:disabled{opacity:.45}
+select{width:100%;margin:8px 0}
+.panel{background:#fffaf1;border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
+.panel h3{margin:0 0 8px;font-size:16px;color:var(--saffron)}
+.panel p{font:14px/1.75 system-ui;margin:5px 0}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{font:11px system-ui;background:#f2e5d1;padding:5px 9px;border-radius:99px;color:#795039}
+#status{font:12px system-ui;color:var(--muted);min-height:20px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffaf1ed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;backdrop-filter:blur(12px)}
+.bottom button{flex:1;max-width:220px}
+.search{width:100%;margin:8px 0}
+.small{font:12px/1.6 system-ui;color:var(--muted)}
+a{color:var(--saffron)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="om">॥ श्रीकृष्णार्पणमस्तु ॥</div>
+  <div class="title">श्रीमद्भगवद्गीता</div>
+  <div class="subtitle">WISDOM FOR EVERYDAY LIFE</div>
+</header>
+<main>
+  <section class="daily">
+    <div class="eyebrow">A quiet moment with Krishna</div>
+    <h2>आज का श्लोक · Daily Shloka</h2>
+    <p class="small">Begin with one verse. Read slowly, reflect gently.</p>
+    <button class="primary" id="dailyBtn">Open today's verse · 2.47</button>
+  </section>
+
+  <div class="eyebrow">Explore the scripture</div>
+  <label class="small" for="chapter">Choose a chapter / अध्याय चुनें</label>
+  <select id="chapter"></select>
+  <div class="toolbar">
+    <span id="chapterMeta" class="pill">18 chapters · 700 verses</span>
+    <button id="loadChapter" class="primary">Open chapter</button>
+  </div>
+  <input id="search" class="search" placeholder="Search within loaded chapter / अध्याय में खोजें" aria-label="Search verses">
+  <div id="status" role="status">Choose a chapter to begin. Internet is needed for the first load.</div>
+
+  <article id="reader" class="panel hidden">
+    <div class="toolbar">
+      <span id="ref" class="eyebrow">Chapter 2 · Verse 47</span>
+      <button id="bookmark">☆ Save</button>
+    </div>
+    <div id="sanskrit" class="verse"></div>
+    <div id="translit" class="translit"></div>
+    <div class="controls">
+      <button id="langBoth" class="pill">हिन्दी + English</button>
+      <button id="langHi" class="pill">हिन्दी</button>
+      <button id="langEn" class="pill">English</button>
+    </div>
+    <div id="hindi" class="translation"></div>
+    <div id="english" class="translation"></div>
+    <section class="panel">
+      <h3>शब्दार्थ · Word meanings</h3>
+      <p id="words">Word-by-word meanings will appear when provided by the source.</p>
+    </section>
+    <section class="panel">
+      <h3>परम्परागत व्याख्या · Traditional commentary</h3>
+      <p id="traditional">Commentary is shown with the original commentator's attribution where available.</p>
+      <p id="tradAuthor" class="small"></p>
+    </section>
+    <section class="panel">
+      <h3>सरल जीवन-बोध · Everyday reflection</h3>
+      <p id="simple">Read the verse in its full context. A carefully reviewed practical explanation will be added verse by verse; this section will not be presented as Krishna's original words.</p>
+    </section>
+    <p class="small">Source text and translations are provided by Vedic Scriptures API. Interpretations differ among traditions; consult the cited commentator for their complete context.</p>
+  </article>
+
+  <section class="panel">
+    <h3>Saved verses · आपके सहेजे हुए श्लोक</h3>
+    <div id="saved" class="small">No saved verses yet.</div>
+  </section>
+  <section class="panel">
+    <h3>About this app</h3>
+    <p class="small">A free, independent reading companion. No account, ads or subscription. Verse text is loaded from the public Vedic Scriptures API and cached by your browser after viewing. Add this page to your iPhone Home Screen from Safari.</p>
+    <p class="small">Data source: <a href="https://vedicscriptures.github.io/docs/bhagavad-gita/" target="_blank" rel="noopener">Vedic Scriptures API documentation</a>. Sanskrit and translations are attributed to their respective sources/authors in the API response.</p>
+  </section>
+</main>
+<nav class="bottom">
+  <button id="prev">← Previous</button>
+  <button id="next" class="primary">Next →</button>
+</nav>
+<script>
+const chapters=[
+["अर्जुनविषादयोग","Arjuna Vishada Yoga",47],["सांख्ययोग","Sankhya Yoga",72],["कर्मयोग","Karma Yoga",43],["ज्ञानकर्मसंन्यासयोग","Jnana Karma Sanyasa Yoga",42],["कर्मसंन्यासयोग","Karma Sanyasa Yoga",29],["आत्मसंयमयोग","Dhyana Yoga",47],["ज्ञानविज्ञानयोग","Jnana Vijnana Yoga",30],["अक्षरब्रह्मयोग","Akshara Brahma Yoga",28],["राजविद्याराजगुह्ययोग","Raja Vidya Raja Guhya Yoga",34],["विभूतियोग","Vibhuti Yoga",42],["विश्वरूपदर्शनयोग","Vishvarupa Darshana Yoga",55],["भक्तियोग","Bhakti Yoga",20],["क्षेत्रक्षेत्रज्ञविभागयोग","Kshetra Kshetrajna Vibhaga Yoga",34],["गुणत्रयविभागयोग","Gunatraya Vibhaga Yoga",27],["पुरुषोत्तमयोग","Purushottama Yoga",20],["दैवासुरसम्पद्विभागयोग","Daivasura Sampad Vibhaga Yoga",24],["श्रद्धात्रयविभागयोग","Shraddhatraya Vibhaga Yoga",28],["मोक्षसंन्यासयोग","Moksha Sanyasa Yoga",78]
+];
+const $=id=>document.getElementById(id);
+const chapterSel=$("chapter");
+chapters.forEach((c,i)=>{let o=document.createElement("option");o.value=i+1;o.textContent=`${String(i+1).padStart(2,"0")} · ${c[0]} — ${c[1]}`;chapterSel.append(o)});
+let verses=[],current=0,language="both",currentData=null;
+const savedKey="gita_saved_v1";
+const saved=()=>{try{return JSON.parse(localStorage.getItem(savedKey)||"[]")}catch{return[]}};
+function setStatus(s){$("status").textContent=s}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(url){let r=await fetch(url);if(!r.ok)throw new Error("Could not load scripture data. Please try again.");return r.json()}
+async function loadChapter(ch,focusVerse=1){
+  setStatus("Loading chapter… कृपया प्रतीक्षा करें।");$("reader").classList.add("hidden");
+  try{
+    const meta=await api(`https://vedicscriptures.github.io/bhagavad-gita/${ch}/`);
+    const count=meta.verses_count||chapters[ch-1][2];
+    const results=await Promise.all(Array.from({length:count},(_,i)=>api(`https://vedicscriptures.github.io/bhagavad-gita/${ch}/${i+1}/`).catch(()=>null)));
+    verses=results.filter(Boolean);current=Math.max(0,verses.findIndex(v=>v.verse===focusVerse));
+    $("chapterMeta").textContent=`${ch} · ${count} verses`;
+    setStatus(`${meta.name||chapters[ch-1][0]} loaded · ${verses.length} verses available`);
+    render();
+  }catch(e){setStatus(e.message+" Check your connection.");}
+}
+function getHindi(v){return v.tej?.ht||v.rams?.ht||v.chinmay?.ht||"हिन्दी अनुवाद इस स्रोत में उपलब्ध नहीं है।"}
+function getEnglish(v){return v.siva?.et||v.purohit?.et||v.adi?.et||v.gambir?.et||"English translation is not available in this source."}
+function render(){
+  if(!verses.length)return;
+  const v=verses[current];currentData=v;
+  $("reader").classList.remove("hidden");
+  $("ref").textContent=`Chapter ${v.chapter} · Verse ${v.verse}`;
+  $("sanskrit").textContent=v.slok||"";
+  $("translit").textContent=v.transliteration||"";
+  $("hindi").textContent=getHindi(v);$("english").textContent=getEnglish(v);
+  $("hindi").classList.toggle("hidden",language==="en");$("english").classList.toggle("hidden",language==="hi");
+  $("words").textContent=v.siva?.ec||v.word_meanings||"Word meanings are not available for this verse in the selected source.";
+  let trad=v.rams?.hc||v.siva?.ec||v.chinmay?.hc||v.siva?.et||"A traditional commentary is not available for this verse in the selected source.";
+  $("traditional").textContent=trad.length>1800?trad.slice(0,1800)+"…":trad;
+  $("tradAuthor").textContent=v.rams?.hc?"Commentary: Swami Ramsukhdas":v.siva?.ec?"Commentary/word notes: Swami Sivananda":v.chinmay?.hc?"Commentary: Swami Chinmayananda":"Translation source as credited in the API.";
+  $("simple").textContent= (v.chapter===2&&v.verse===47)
+    ?"Do your work sincerely and responsibly. You can influence your effort, preparation and choices, but you cannot fully control every outcome. This is not a call to avoid goals or accept injustice; it is an invitation to act without letting anxiety about results consume you.":"Read the translation first, then consider: What is this verse asking the listener to understand or practise? A verse-specific everyday explanation is being prepared separately and will be added only after contextual review.";
+  const ids=saved().map(x=>x.id);$("bookmark").textContent=ids.includes(v._id)?"★ Saved":"☆ Save";
+  $("prev").disabled=current===0;$("next").disabled=current===verses.length-1;
+}
+$("loadChapter").onclick=()=>loadChapter(+chapterSel.value,1);
+$("dailyBtn").onclick=()=>{chapterSel.value="2";loadChapter(2,47)};
+$("prev").onclick=()=>{if(current>0){current--;render()}};
+$("next").onclick=()=>{if(current<verses.length-1){current++;render()}};
+$("langBoth").onclick=()=>{language="both";render()};
+$("langHi").onclick=()=>{language="hi";render()};
+$("langEn").onclick=()=>{language="en";render()};
+$("bookmark").onclick=()=>{if(!currentData)return;let a=saved();let i=a.findIndex(x=>x.id===currentData._id);if(i>=0)a.splice(i,1);else a.push({id:currentData._id,ch:currentData.chapter,v:currentData.verse,slok:currentData.slok});localStorage.setItem(savedKey,JSON.stringify(a));render();renderSaved()};
+function renderSaved(){let a=saved();$("saved").innerHTML=a.length?a.map(x=>`<button data-ch="${x.ch}" data-v="${x.v}">BG ${x.ch}.${x.v}</button>`).join(" "):"No saved verses yet.";document.querySelectorAll("#saved button").forEach(b=>b.onclick=()=>{chapterSel.value=b.dataset.ch;loadChapter(+b.dataset.ch,+b.dataset.v)})}
+$("search").addEventListener("input",e=>{let q=e.target.value.trim().toLowerCase();if(!q){setStatus(`${verses.length} verses loaded`);return}let hits=verses.filter(v=>(v.slok+" "+v.transliteration+" "+getHindi(v)+" "+getEnglish(v)).toLowerCase().includes(q));setStatus(`${hits.length} matching verses: ${hits.slice(0,8).map(v=>v.chapter+"."+v.verse).join(", ")}`);});
+renderSaved();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>

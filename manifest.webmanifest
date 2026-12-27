@@ -1,11 +1,11 @@
 {
-  "name": "श्रीमद्भगवद्गीता · Bhagavad Gita",
+  "name": "Bhagavad Gita for Everyone",
   "short_name": "Gita",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#fbf5e9",
-  "theme_color": "#5b3024",
-  "description": "A free bilingual Bhagavad Gita reading companion.",
+  "background_color": "#fbf7ef",
+  "theme_color": "#56372b",
   "icons": [
     {
       "src": "icon-192.png",
